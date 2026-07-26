@@ -19,3 +19,7 @@
 
 # Files containing credentials/secrets
 03-Technology/jchanworkac n8n.md
+
+# Ignore local configuration and workspace state
+.agents/
+.obsidian/workspace.json
