@@ -1,0 +1,5 @@
+![Exported image](04-Personal-Development/Power/assets/Power%20Class/Exported%20image%2020251117220247-0.png) ![Exported image](04-Personal-Development/Power/assets/Power%20Class/Exported%20image%2020251117220253-1.jpeg)  
+![Exported image](04-Personal-Development/Power/assets/Power%20Class/Exported%20image%2020251117220255-2.png)  
+![Exported image](04-Personal-Development/Power/assets/Power%20Class/Exported%20image%2020251117220257-3.jpeg)  
+![2019](04-Personal-Development/Power/assets/Power%20Class/Exported%20image%2020251117220301-4.jpeg)   ![PMTone](04-Personal-Development/Power/assets/Power%20Class/Exported%20image%2020251117220303-5.png)  
+![Exported image](04-Personal-Development/Power/assets/Power%20Class/Exported%20image%2020251117220304-6.jpeg)

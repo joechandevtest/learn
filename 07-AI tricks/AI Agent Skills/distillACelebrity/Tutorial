@@ -1,0 +1,63 @@
+Refer to this GitHub：https://github.com/alchaincyf/nuwa-skill
+
+https://www.youtube.com/watch?v=koRzYM3R-gg
+
+# Distill a Celebrity: AI Agent Persona Skill
+
+This guide explains what the **Distill a Celebrity** app/skill is, how to use it, and the step-by-step workflow of how it works.
+
+---
+
+## 1. What is the App/Skill?
+
+The **Distill a Celebrity** concept (also known as *Persona Distillation*) is a methodology and automated pipeline used to extract the thinking patterns, communication style, core values, and mental models of a specific prominent figure (e.g., Steve Jobs, Elon Musk, Naval Ravikant, or Richard Feynman) and encode them into a reusable **AI Agent Skill** (a structured `SKILL.md` file).
+
+Instead of a simple superficial prompt like *"talk like Steve Jobs"*, persona distillation creates a functional **cognitive fingerprint**. This allows you to use your AI agent as a personalized sounding board, mentor, or advisor who approaches problems using that specific person's first principles and decision-making heuristics.
+
+---
+
+## 2. How to Use It
+
+Once a celebrity persona is distilled into a skill, you can use it in your daily workflow:
+
+1. **Activate the Skill**: Load the generated `SKILL.md` file into your local AI Agent configuration directory (e.g., `.claude/skills/` or your workspace agents folder).
+2. **Trigger the Persona**: In your chat, trigger the skill naturally (e.g., *"Analyze this business idea from the perspective of Naval"* or *"Review my product design like Steve Jobs"*).
+3. **Sounding Board / Feedback**: Ask the agent to critique your work, brainstorm solutions, or debate an architectural decision using their distilled mindset.
+4. **Content Generation**: Have the agent draft posts, emails, or articles matching the exact writing style, pacing, and tone of the distilled celebrity.
+
+---
+
+## 3. Step-by-Step Workflow: How It Works
+
+The automated pipeline to distill a celebrity operates in four main stages:
+
+```mermaid
+graph TD
+    A[Phase 1: Data Scraping] --> B[Phase 2: LLM Analysis & Feature Extraction]
+    B --> C[Phase 3: Creating the SKILL.md]
+    C --> D[Phase 4: Loading & Execution]
+```
+
+### Phase 1: Data Gathering (Scraping)
+*   **Source Selection**: Collect high-quality text data from the target celebrity, such as:
+    *   Interviews & Podcasts transcripts
+    *   Blog posts, articles, and books
+    *   Social media feeds (e.g., X/Twitter profiles)
+*   **Tooling**: Use automated scrapers or CLI tools to build a raw text corpus of the individual's writing and speaking.
+
+### Phase 2: Analysis & Feature Extraction
+An LLM analyzes the gathered corpus to extract three key dimensions:
+1.  **Linguistic Style (Voice)**: Sentence length, vocabulary preference, use of metaphors, formatting styles, and emotional tone.
+2.  **Core Philosophy & Values**: First-principles thinking, primary motivations, biases, and recurring themes in their life's work.
+3.  **Decision Heuristics (Brain)**: How they evaluate risks, how they prioritize opportunities, and their approach to problem-solving.
+
+### Phase 3: Constructing the Skill (`SKILL.md`)
+The analyzed features are compiled into a standard **AI Agent Skill Markdown Format**:
+*   **YAML Frontmatter**:
+    *   `name`: The trigger name (e.g., `naval-ravikant-advisor`).
+    *   `description`: The criteria for when the AI agent should automatically trigger this persona.
+*   **System Instructions**: Direct instructions detailing how the agent should behave, constraints to follow, and references to their mental models.
+
+### Phase 4: Loading & Execution
+*   Place the `SKILL.md` file in the project's custom skills directory.
+*   When a prompt matches the description, the agent automatically mounts the skill, loading the celebrity's cognitive model into its context window, ready to reply with high fidelity.

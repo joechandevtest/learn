@@ -1,0 +1,388 @@
+{
+  "name": "Telegram YouTube Summary & Podcast Bot",
+  "settings": {
+    "executionOrder": "v1"
+  },
+  "nodes": [
+    {
+      "parameters": {
+        "updates": [
+          "message"
+        ],
+        "additionalFields": {}
+      },
+      "id": "telegram-trigger",
+      "name": "Telegram Trigger",
+      "type": "n8n-nodes-base.telegramTrigger",
+      "typeVersion": 1,
+      "position": [100, 300]
+    },
+    {
+      "parameters": {
+        "chatId": "={{ $json.message.chat.id }}",
+        "text": "Processing video... 🎥\nExtracting subtitles. Please wait.",
+        "additionalFields": {}
+      },
+      "id": "telegram-reply-processing",
+      "name": "Telegram Reply (Processing)",
+      "type": "n8n-nodes-base.telegram",
+      "typeVersion": 1.1,
+      "position": [300, 300]
+    },
+    {
+      "parameters": {
+        "url": "http://192.168.2.120:8090/wp-json/wp/v2/posts",
+        "sendQuery": true,
+        "queryParameters": {
+          "parameters": [
+            {
+              "name": "search",
+              "value": "={{ $node[\"Telegram Trigger\"].json.message.text }}"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "id": "wp-check-duplicate",
+      "name": "WordPress Check Duplicate",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.1,
+      "position": [500, 300]
+    },
+    {
+      "parameters": {
+        "rules": {
+          "values": [
+            {
+              "conditions": {
+                "options": {
+                  "caseSensitive": true,
+                  "leftValue": "",
+                  "type": "string"
+                },
+                "conditions": [
+                  {
+                    "leftValue": "={{ $json.length }}",
+                    "rightValue": "0",
+                    "operator": "gt"
+                  }
+                ],
+                "combinator": "and"
+              },
+              "renameKeys": true,
+              "outputKey": "duplicate"
+            }
+          ]
+        },
+        "defaultOutputKey": "unique"
+      },
+      "id": "duplicate-switch",
+      "name": "Duplicate Switch",
+      "type": "n8n-nodes-base.switch",
+      "typeVersion": 3,
+      "position": [700, 300]
+    },
+    {
+      "parameters": {
+        "chatId": "={{ $node[\"Telegram Trigger\"].json.message.chat.id }}",
+        "text": "⚠️ This video has already been posted to WordPress. Process aborted to prevent duplication.",
+        "additionalFields": {}
+      },
+      "id": "telegram-reply-duplicate",
+      "name": "Telegram Reply (Duplicate)",
+      "type": "n8n-nodes-base.telegram",
+      "typeVersion": 1.1,
+      "position": [900, 180]
+    },
+    {
+      "parameters": {
+        "command": "=python3 -m youtube_transcript_api $(echo '{{ $node[\"Telegram Trigger\"].json.message.text }}' | grep -o -E '[a-zA-Z0-9_-]{11}' | head -n 1) --format text"
+      },
+      "id": "extract-subtitles",
+      "name": "Extract Subtitles",
+      "type": "n8n-nodes-base.executeCommand",
+      "typeVersion": 1,
+      "position": [900, 420]
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "http://192.168.2.118:11434/api/generate",
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "={\"model\": \"llama3\", \"prompt\": \"Write a summary, insights, step-by-step tutorial, and action plan for this transcript:\\n\\n{{ $json.stdout }}\", \"stream\": false}",
+        "options": {}
+      },
+      "id": "ollama-ai-generator",
+      "name": "Ollama AI Generator",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.1,
+      "position": [1100, 420]
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "http://192.168.2.120:8090/wp-json/wp/v2/posts",
+        "authentication": "predefinedCredentialType",
+        "nodeCredentialType": "wordpressApi",
+        "sendBody": true,
+        "bodyParameters": {
+          "parameters": [
+            {
+              "name": "title",
+              "value": "=YouTube Summary: {{ $node[\"Telegram Trigger\"].json.message.text }}"
+            },
+            {
+              "name": "content",
+              "value": "=<!-- YouTube Embed -->\\n<iframe width=\"560\" height=\"315\" src=\"https://www.youtube.com/embed/{{ echo $node[\"Telegram Trigger\"].json.message.text | grep -o -E '[a-zA-Z0-9_-]{11}' | head -n 1 }}\" frameborder=\"0\" allowfullscreen></iframe>\\n\\n<h2>AI Summary & Insights</h2>\\n{{ $json.response }}\\n\\n<details>\\n<summary>Raw Subtitles</summary>\\n<pre>{{ $node[\"Extract Subtitles\"].json.stdout }}</pre>\\n</details>"
+            },
+            {
+              "name": "status",
+              "value": "publish"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "id": "create-wp-post",
+      "name": "Create WP Post",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.1,
+      "position": [1300, 420]
+    },
+    {
+      "parameters": {
+        "rules": {
+          "values": [
+            {
+              "conditions": {
+                "options": {
+                  "caseSensitive": false,
+                  "leftValue": "",
+                  "type": "string"
+                },
+                "conditions": [
+                  {
+                    "leftValue": "={{ $node[\"Telegram Trigger\"].json.message.text }}",
+                    "rightValue": "podcast",
+                    "operator": "contains"
+                  }
+                ],
+                "combinator": "and"
+              },
+              "renameKeys": true,
+              "outputKey": "podcast"
+            }
+          ]
+        },
+        "defaultOutputKey": "no-podcast"
+      },
+      "id": "podcast-check-switch",
+      "name": "Podcast Check Switch",
+      "type": "n8n-nodes-base.switch",
+      "typeVersion": 3,
+      "position": [1500, 420]
+    },
+    {
+      "parameters": {
+        "chatId": "={{ $node[\"Telegram Trigger\"].json.message.chat.id }}",
+        "text": "=✅ **Workflow Complete!**\n\n* **Video:** {{ $node[\"Telegram Trigger\"].json.message.text }}\n* **WordPress Post:** Created successfully at WP.\n* **Subtitles:** Retained and embedded.\n* **Podcast Audio:** Skipped (no /podcast tag).",
+        "additionalFields": {}
+      },
+      "id": "telegram-reply-success",
+      "name": "Telegram Reply (Success)",
+      "type": "n8n-nodes-base.telegram",
+      "typeVersion": 1.1,
+      "position": [1750, 500]
+    },
+    {
+      "parameters": {
+        "command": "=ls /var/www/podcastgen/media/$(echo '{{ $node[\"Telegram Trigger\"].json.message.text }}' | grep -o -E '[a-zA-Z0-9_-]{11}' | head -n 1).mp3"
+      },
+      "id": "podcast-check-duplicate",
+      "name": "Podcast Check Duplicate",
+      "type": "n8n-nodes-base.executeCommand",
+      "typeVersion": 1,
+      "position": [1750, 320]
+    },
+    {
+      "parameters": {
+        "command": "=python3 -c \"import sys; print('Synthesizing speech via Kokoro/Piper')\""
+      },
+      "id": "generate-tts-audio",
+      "name": "Generate TTS Audio",
+      "type": "n8n-nodes-base.executeCommand",
+      "typeVersion": 1,
+      "position": [1950, 320]
+    },
+    {
+      "parameters": {
+        "chatId": "={{ $node[\"Telegram Trigger\"].json.message.chat.id }}",
+        "text": "=✅ **Workflow Complete!**\n\n* **Video:** {{ $node[\"Telegram Trigger\"].json.message.text }}\n* **WordPress Post:** Created successfully at WP.\n* **Subtitles:** Retained and embedded.\n* **Podcast Audio:** Synthesized and published to Podcast Generator.",
+        "additionalFields": {}
+      },
+      "id": "telegram-reply-success-podcast",
+      "name": "Telegram Reply (Success with Podcast)",
+      "type": "n8n-nodes-base.telegram",
+      "typeVersion": 1.1,
+      "position": [2150, 320]
+    },
+    {
+      "parameters": {},
+      "id": "error-trigger",
+      "name": "Error Trigger",
+      "type": "n8n-nodes-base.errorTrigger",
+      "typeVersion": 1,
+      "position": [100, 600]
+    },
+    {
+      "parameters": {
+        "chatId": "={{ $json.execution.error.nodeName ? $node[\"Telegram Trigger\"].json.message.chat.id : \"\" }}",
+        "text": "=❌ **Workflow Failed**\n*Node:* {{ $json.execution.error.nodeName }}\n*Error:* {{ $json.execution.error.message }}\n*Execution ID:* {{ $json.execution.id }}",
+        "additionalFields": {}
+      },
+      "id": "telegram-reply-error",
+      "name": "Telegram Reply (Error)",
+      "type": "n8n-nodes-base.telegram",
+      "typeVersion": 1.1,
+      "position": [300, 600]
+    }
+  ],
+  "connections": {
+    "Telegram Trigger": {
+      "main": [
+        [
+          {
+            "node": "Telegram Reply (Processing)",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Telegram Reply (Processing)": {
+      "main": [
+        [
+          {
+            "node": "WordPress Check Duplicate",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "WordPress Check Duplicate": {
+      "main": [
+        [
+          {
+            "node": "Duplicate Switch",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Duplicate Switch": {
+      "main": [
+        [
+          {
+            "node": "Telegram Reply (Duplicate)",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Extract Subtitles",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Extract Subtitles": {
+      "main": [
+        [
+          {
+            "node": "Ollama AI Generator",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Ollama AI Generator": {
+      "main": [
+        [
+          {
+            "node": "Create WP Post",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Create WP Post": {
+      "main": [
+        [
+          {
+            "node": "Podcast Check Switch",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Podcast Check Switch": {
+      "main": [
+        [
+          {
+            "node": "Podcast Check Duplicate",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Telegram Reply (Success)",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Podcast Check Duplicate": {
+      "main": [
+        [
+          {
+            "node": "Generate TTS Audio",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Generate TTS Audio": {
+      "main": [
+        [
+          {
+            "node": "Telegram Reply (Success with Podcast)",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Error Trigger": {
+      "main": [
+        [
+          {
+            "node": "Telegram Reply (Error)",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  }
+}

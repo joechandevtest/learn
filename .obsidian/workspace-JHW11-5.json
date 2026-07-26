@@ -1,0 +1,221 @@
+{
+  "main": {
+    "id": "bba2e2245d406d1d",
+    "type": "split",
+    "children": [
+      {
+        "id": "616e0ee8c54d4ae7",
+        "type": "tabs",
+        "children": [
+          {
+            "id": "abcefb8c1ff4ecc3",
+            "type": "leaf",
+            "state": {
+              "type": "empty",
+              "state": {},
+              "icon": "lucide-file",
+              "title": "New tab"
+            }
+          }
+        ]
+      }
+    ],
+    "direction": "vertical"
+  },
+  "left": {
+    "id": "2785bb91e700eed7",
+    "type": "split",
+    "children": [
+      {
+        "id": "472e8488b6c8925c",
+        "type": "tabs",
+        "children": [
+          {
+            "id": "597d920a918d0414",
+            "type": "leaf",
+            "state": {
+              "type": "file-explorer",
+              "state": {
+                "sortOrder": "alphabetical",
+                "autoReveal": false
+              },
+              "icon": "lucide-folder-closed",
+              "title": "Files"
+            }
+          },
+          {
+            "id": "7034791825e62c31",
+            "type": "leaf",
+            "state": {
+              "type": "search",
+              "state": {
+                "query": "",
+                "matchingCase": false,
+                "explainSearch": false,
+                "collapseAll": true,
+                "extraContext": false,
+                "sortOrder": "alphabetical"
+              },
+              "icon": "lucide-search",
+              "title": "Search"
+            }
+          },
+          {
+            "id": "b407dc5659ce63c7",
+            "type": "leaf",
+            "state": {
+              "type": "bookmarks",
+              "state": {},
+              "icon": "lucide-bookmark",
+              "title": "Bookmarks"
+            }
+          }
+        ]
+      }
+    ],
+    "direction": "horizontal",
+    "width": 291.5
+  },
+  "right": {
+    "id": "88f830ef59c983d1",
+    "type": "split",
+    "children": [
+      {
+        "id": "5d4eb4b62d97e0ff",
+        "type": "tabs",
+        "children": [
+          {
+            "id": "14ab980a158c75fd",
+            "type": "leaf",
+            "state": {
+              "type": "backlink",
+              "state": {
+                "file": "Investment Comparison.md",
+                "collapseAll": false,
+                "extraContext": false,
+                "sortOrder": "alphabetical",
+                "showSearch": false,
+                "searchQuery": "",
+                "backlinkCollapsed": false,
+                "unlinkedCollapsed": true
+              },
+              "icon": "links-coming-in",
+              "title": "Backlinks for Investment Comparison"
+            }
+          },
+          {
+            "id": "80599fbfdb423da7",
+            "type": "leaf",
+            "state": {
+              "type": "outgoing-link",
+              "state": {
+                "file": "06-Projects-Ideas/Study-Educational Platform/Requirements.md",
+                "linksCollapsed": false,
+                "unlinkedCollapsed": false
+              },
+              "icon": "links-going-out",
+              "title": "Outgoing links from Requirements"
+            }
+          },
+          {
+            "id": "674e7db496e65770",
+            "type": "leaf",
+            "state": {
+              "type": "tag",
+              "state": {
+                "sortOrder": "frequency",
+                "useHierarchy": true,
+                "showSearch": false,
+                "searchQuery": ""
+              },
+              "icon": "lucide-tags",
+              "title": "Tags"
+            }
+          },
+          {
+            "id": "91a3e9259b03d2f6",
+            "type": "leaf",
+            "state": {
+              "type": "outline",
+              "state": {
+                "file": "Investment Comparison.md",
+                "followCursor": false,
+                "showSearch": false,
+                "searchQuery": ""
+              },
+              "icon": "lucide-list",
+              "title": "Outline of Investment Comparison"
+            }
+          }
+        ],
+        "currentTab": 1
+      }
+    ],
+    "direction": "horizontal",
+    "width": 288.5,
+    "collapsed": true
+  },
+  "left-ribbon": {
+    "hiddenItems": {
+      "bases:Create new base": false,
+      "switcher:Open quick switcher": false,
+      "graph:Open graph view": false,
+      "canvas:Create new canvas": false,
+      "daily-notes:Open today's daily note": false,
+      "templates:Insert template": false,
+      "command-palette:Open command palette": false,
+      "obsidian-importer:Open Importer": false
+    }
+  },
+  "active": "abcefb8c1ff4ecc3",
+  "lastOpenFiles": [
+    "06-Projects-Ideas/Amazon FBA",
+    "07-AI tricks/AI Agent Skills/distillACelebrity/Tutorial",
+    "07-AI tricks/AI Agent Skills/distillACelebrity",
+    "Untitled.base",
+    "07-AI tricks/AI Agent Skills/Agent Skills (Claude Skills) 详细攻略.md",
+    "07-AI tricks/AI Agent Skills/assets/Agent Skills (Claude Skills) 详细攻略/file-20260720184743429.png",
+    "07-AI tricks/AI Agent Skills/assets/Agent Skills (Claude Skills) 详细攻略/file-20260720184220481.png",
+    "07-AI tricks/AI Agent Skills/assets/Agent Skills (Claude Skills) 详细攻略/file-20260720184037438.png",
+    "07-AI tricks/AI Agent Skills/assets/Agent Skills (Claude Skills) 详细攻略/file-20260720183513376.png",
+    "07-AI tricks/AI Agent Skills/Useful SKILL.md",
+    "07-AI tricks/AI Agent Skills/Untitled",
+    "07-AI tricks/AI Agent Skills/assets/Agent Skills (Claude Skills) 详细攻略/file-20260720130636193.png",
+    "07-AI tricks/AI Agent Skills/assets/Agent Skills (Claude Skills) 详细攻略/file-20260720125854376.png",
+    "07-AI tricks/AI Agent Skills/assets/Agent Skills (Claude Skills) 详细攻略/file-20260720125154332.png",
+    "07-AI tricks/AI Agent Skills/assets/Agent Skills (Claude Skills) 详细攻略/file-20260720125008120.png",
+    "07-AI tricks/AI Agent Skills/assets/Agent Skills (Claude Skills) 详细攻略/file-20260720124758346.png",
+    "07-AI tricks/AI Agent Skills/assets/Agent Skills (Claude Skills) 详细攻略/file-20260720123931316.png",
+    "07-AI tricks/AI Agent Skills/ChatGPT/Update skills for all platform.md",
+    "07-AI tricks/AI Agent Skills/assets/Agent Skills (Claude Skills) 详细攻略",
+    "07-AI tricks/AI Agent Skills/Claude Code Plugin/Telegram.md",
+    "07-AI tricks/AI Agent Skills/ChatGPT/Custom GPT.md",
+    "03-Technology/Things want to learn/Hermes Agent.md",
+    "07-AI tricks/AI Agent Skills/ChatGPT",
+    "06-Projects-Ideas/Project Idea/YouTube Wordpress Telegram N8N",
+    "06-Projects-Ideas/Project Idea/add_manual_trigger.py",
+    "06-Projects-Ideas/Project Idea/query_db.js",
+    "06-Projects-Ideas/Project Idea/update_workflow.py",
+    "00-Idea Management/Computer Infra/AI server/Server Farm Access-and Credentials.md",
+    "06-Projects-Ideas/Project Idea/YouTube Video to Podcast & WordPress Generator.md",
+    "06-Projects-Ideas/Project Idea/Exchange Coupon/Idea start.md",
+    "07-AI tricks/Google AI.md",
+    "07-AI tricks/Antigravity CLI.md",
+    "06-Projects-Ideas/Project Idea/Exchange Coupon/Technical Design.md",
+    "04-Personal-Development/03-Business and System Analyst/Study Business Analyst.md",
+    "06-Projects-Ideas/Project Idea/Exchange Coupon/Business proposal.md",
+    "00-Idea Management/Computer Infra/CREDENTIALS_MANAGEMENT.md",
+    "03-Technology/Bots.md",
+    "00-Idea Management/Software Development Cycle/Untitled.md",
+    "00-Idea Management/Computer Usage/Use of Skills in Foodie Folder.md",
+    "Bond-Analytics/README.md",
+    "00-Idea Management/Computer Infra/AI server/AI  CLI gateway 192.168.2.227.md",
+    "Bond-Analytics/node_modules/d3-shape/README.md",
+    "00-Idea Management/Computer Infra/Line Business Account.md",
+    "OneNote/Learning/Objective/Getting Started with MongoDB & Mongoose  MongoDB.md",
+    "00-Idea Management/Computer Infra/AI server/Plan AI Gateway — Restructure, Update & Document by claude code in ai server.md",
+    "00-Idea Management/Computer Infra/AI server/Conversation with Claude code.md",
+    "00-Idea Management/Untitled.canvas",
+    "02-Business-Sales/Foodie Sales/Untitled.canvas"
+  ]
+}

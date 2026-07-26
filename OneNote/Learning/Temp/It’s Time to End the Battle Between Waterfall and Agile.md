@@ -1,0 +1,5 @@
+![[04-Personal-Development/Power/assets/Power Class/Attachment.pdf]]
+
+[https://hbr.org/2023/10/its-time-to-end-the-battle-between-waterfall-and-agile?tpcc=orgsocial_edit&utm_campaign=hbr&utm_medium=social&utm_source=facebook&fbclid=IwAR1eZFNGYYfKfVrhsUKjoA8aKwLMQtlx33_2JU6qd7J6DHfxQTXS055UMG4_aem_AT8hJzaDh6052fZCnZw5ddnRoYgP6YGgOAiAdQMCTNuZc77lMM6ZTgScrn_2gJx4qlw](https://hbr.org/2023/10/its-time-to-end-the-battle-between-waterfall-and-agile?tpcc=orgsocial_edit&utm_campaign=hbr&utm_medium=social&utm_source=facebook&fbclid=IwAR1eZFNGYYfKfVrhsUKjoA8aKwLMQtlx33_2JU6qd7J6DHfxQTXS055UMG4_aem_AT8hJzaDh6052fZCnZw5ddnRoYgP6YGgOAiAdQMCTNuZc77lMM6ZTgScrn_2gJx4qlw)
+   
+![Harvard Business Review Project Management Its Tim...](04-Personal-Development/Power/assets/Power%20Class/Exported%20image%2020251117220325-0.png)

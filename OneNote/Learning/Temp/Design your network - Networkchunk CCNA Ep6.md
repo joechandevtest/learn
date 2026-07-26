@@ -1,0 +1,2 @@
+[DO NOT design your network like this!! // FREE CCNA // EP 6](https://www.youtube.com/watch?v=wwwAXlE4OtU&t=950s&pp=ygUZdmxhbiBmb3IgdnBuIGluIG9wZW53cnQyMg%3D%3D)
+ ![Embedded YouTube video](https://www.youtube.com/embed/wwwAXlE4OtU?start=950&feature=oembed&autoplay=true)

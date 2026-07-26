@@ -1,0 +1,2 @@
+[OpenWRT - How to VPN into your Home network from anywhere using OpenVPN | Roadwarrior](https://www.youtube.com/watch?v=FnvP7dOmy9w&pp=ygUZdmxhbiBmb3IgdnBuIGluIG9wZW53cnQyMg%3D%3D)
+ ![Embedded YouTube video](https://www.youtube.com/embed/FnvP7dOmy9w?feature=oembed&autoplay=true)

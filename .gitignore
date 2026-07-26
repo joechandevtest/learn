@@ -1,0 +1,21 @@
+# Non-GitHub-displayable media formats
+*.heic
+*.heif
+*.tiff
+*.tif
+*.bmp
+*.mp4
+*.mov
+*.avi
+*.mkv
+*.wmv
+*.flv
+*.webm
+*.mp3
+*.wav
+*.m4a
+*.flac
+*.ogg
+
+# Files containing credentials/secrets
+03-Technology/jchanworkac n8n.md

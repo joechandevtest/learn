@@ -1,0 +1,18 @@
+# Min
+GPU: NVIDIA GeForce GTX 970 or AMD Radeon RX 5700
+CPU: Intel Core i7-6800K or AMD Ryzen 5 2600X
+RAM: 16GB
+VRAM: 4GB
+OS: Windows 10/11
+STORAGE: 50GB
+INTERNET: 10Mbps
+
+# Recommended
+GPU: NVIDIA GeForce RTX 2080 or AMD Radeon RX 5700 XT
+CPU: Intel Core i7-10700K or AMD Ryzen 7 2700X
+RAM: 32GB
+VRAM: 8GB
+OS: Windows 10/11
+STORAGE: 50GB
+INTERNET: 50Mbps
+
